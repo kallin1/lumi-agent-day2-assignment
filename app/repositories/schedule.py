@@ -26,11 +26,10 @@ class ScheduleRepository:
     def __init__(self):
         """ScheduleRepository 초기화"""
         self.client = get_supabase_client()
-        if not self.client:
-            raise ValueError(
-                "Supabase 클라이언트가 설정되지 않았습니다. .env 파일을 확인하세요."
-            )
-        logger.info("📋 Supabase 연결됨")
+        if self.client:
+            logger.info("📋 Supabase 연결됨")
+        else:
+            logger.warning("📋 Supabase 미설정")
 
     async def get_schedules(
         self,
