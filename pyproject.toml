@@ -141,3 +141,8 @@ exclude = '''
   | \.mypy_cache
 )/
 '''
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.14",
+]
